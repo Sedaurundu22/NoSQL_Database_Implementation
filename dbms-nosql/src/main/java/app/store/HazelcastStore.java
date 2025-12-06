@@ -20,7 +20,7 @@ public final class HazelcastStore {
 
     public static void init(AppConfig config) {
         ClientConfig clientConfig = new ClientConfig();
-        clientConfig.setClusterName(config.getHazelcastClusterName());
+        clientConfig.getGroupConfig().setName(config.getHazelcastClusterName());
         ClientNetworkConfig net = clientConfig.getNetworkConfig();
         config.getHazelcastMembers().forEach(net::addAddress);
 
