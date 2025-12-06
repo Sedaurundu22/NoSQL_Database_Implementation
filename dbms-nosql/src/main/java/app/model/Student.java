@@ -3,17 +3,27 @@ package app.model;
 import java.io.Serializable;
 
 public class Student implements Serializable {
-    public String ogrenciNo;
-    public String adSoyad;
-    public String bolum;
+    private String studentNo;
+    private String name;
+    private String department;
 
-    // Java Serialization için boş constructor GEREKLİ
-    public Student() {
+    public Student() { }
+
+    public Student(String studentNo, String name, String department) {
+        this.studentNo = studentNo;
+        this.name = name;
+        this.department = department;
     }
 
-    public Student(String ogrenciNo, String adSoyad, String bolum) {
-        this.ogrenciNo = ogrenciNo;
-        this.adSoyad = adSoyad;
-        this.bolum = bolum;
+    public String getStudentNo() {
+        return studentNo;
+    }
+
+    public String getName() {
+        return name;
+    }
+
+    public String getDepartment() {
+        return department;
     }
 }
