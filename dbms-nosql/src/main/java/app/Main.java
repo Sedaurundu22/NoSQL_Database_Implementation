@@ -25,9 +25,18 @@ public class Main {
 
         before((req, res) -> res.type("application/json"));
 
-        get("/nosql-lab-rd/student_no/:id", (req, res) -> respond(RedisStore.get(req.params(":id")), res));
-        get("/nosql-lab-hz/student_no/:id", (req, res) -> respond(HazelcastStore.get(req.params(":id")), res));
-        get("/nosql-lab-mon/student_no/:id", (req, res) -> respond(MongoStore.get(req.params(":id")), res));
+        get("/nosql-lab-rd/student_no/:id", (req, res) -> {
+            String id = validateStudentId(req.params(":id"));
+            return respond(RedisStore.get(id), res);
+        });
+        get("/nosql-lab-hz/student_no/:id", (req, res) -> {
+            String id = validateStudentId(req.params(":id"));
+            return respond(HazelcastStore.get(id), res);
+        });
+        get("/nosql-lab-mon/student_no/:id", (req, res) -> {
+            String id = validateStudentId(req.params(":id"));
+            return respond(MongoStore.get(id), res);
+        });
         get("/health", (req, res) -> gson.toJson(Map.of("status", "ok")));
 
         notFound((req, res) -> {
@@ -49,5 +58,15 @@ public class Main {
             return gson.toJson(Map.of("error", "student not found"));
         }
         return gson.toJson(student);
+    }
+
+    private static String validateStudentId(String id) {
+        if (id == null || id.isBlank()) {
+            throw new IllegalArgumentException("Student ID cannot be empty");
+        }
+        if (id.length() > 100) {
+            throw new IllegalArgumentException("Student ID too long");
+        }
+        return id.trim();
     }
 }
