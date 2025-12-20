@@ -5,6 +5,7 @@ import app.model.Student;
 import app.store.HazelcastStore;
 import app.store.MongoStore;
 import app.store.RedisStore;
+import app.util.ErrorResponse;
 import com.google.gson.Gson;
 
 import java.util.Map;
@@ -42,20 +43,26 @@ public class Main {
         notFound((req, res) -> {
             res.type("application/json");
             res.status(404);
-            return gson.toJson(Map.of("error", "route not found"));
+            return gson.toJson(ErrorResponse.notFound("route not found"));
+        });
+
+        exception(IllegalArgumentException.class, (e, req, res) -> {
+            res.type("application/json");
+            res.status(400);
+            res.body(gson.toJson(ErrorResponse.badRequest(e.getMessage())));
         });
 
         exception(Exception.class, (e, req, res) -> {
             res.type("application/json");
             res.status(500);
-            res.body(gson.toJson(Map.of("error", "internal error", "details", e.getMessage())));
+            res.body(gson.toJson(ErrorResponse.serverError(e.getMessage())));
         });
     }
 
     private static String respond(Student student, spark.Response res) {
         if (student == null) {
             res.status(404);
-            return gson.toJson(Map.of("error", "student not found"));
+            return gson.toJson(ErrorResponse.notFound("student not found"));
         }
         return gson.toJson(student);
     }
