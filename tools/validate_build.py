@@ -9,6 +9,14 @@ import sys
 from pathlib import Path
 
 
+# Quality gate definitions
+QUALITY_GATES = [
+    (["mvn", "clean"], "Clean build artifacts"),
+    (["mvn", "compile"], "Compile Java sources"),
+    (["mvn", "package", "-DskipTests"], "Package JAR"),
+]
+
+
 def run_command(cmd: list[str], cwd: Path, description: str) -> bool:
     """Run a command and report success/failure."""
     print(f"\n{'='*60}")
@@ -38,15 +46,9 @@ def main():
     print("NoSQL Database Implementation - Quality Gates")
     print(f"Project: {maven_project}")
     
-    gates = [
-        (["mvn", "clean"], maven_project, "Clean build artifacts"),
-        (["mvn", "compile"], maven_project, "Compile Java sources"),
-        (["mvn", "package", "-DskipTests"], maven_project, "Package JAR"),
-    ]
-    
     results = []
-    for cmd, cwd, desc in gates:
-        passed = run_command(cmd, cwd, desc)
+    for cmd, desc in QUALITY_GATES:
+        passed = run_command(cmd, maven_project, desc)
         results.append((desc, passed))
     
     print(f"\n{'='*60}")

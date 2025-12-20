@@ -14,6 +14,7 @@ import static spark.Spark.*;
 
 public class Main {
     private static final Gson gson = new Gson();
+    private static final int MAX_STUDENT_ID_LENGTH = 100;
 
     public static void main(String[] args) {
         AppConfig config = new AppConfig();
@@ -71,8 +72,8 @@ public class Main {
         if (id == null || id.isBlank()) {
             throw new IllegalArgumentException("Student ID cannot be empty");
         }
-        if (id.length() > 100) {
-            throw new IllegalArgumentException("Student ID too long");
+        if (id.length() > MAX_STUDENT_ID_LENGTH) {
+            throw new IllegalArgumentException("Student ID too long (max " + MAX_STUDENT_ID_LENGTH + " chars)");
         }
         return id.trim();
     }

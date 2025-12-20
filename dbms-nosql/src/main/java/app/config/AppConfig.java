@@ -4,6 +4,9 @@ import java.util.Arrays;
 import java.util.List;
 
 public class AppConfig {
+    private static final int MIN_PORT = 1;
+    private static final int MAX_PORT = 65535;
+
     private final String redisHost = env("REDIS_HOST", "localhost");
     private final int redisPort = validatePort(envInt("REDIS_PORT", 6379), "REDIS_PORT");
     private final String redisPassword = env("REDIS_PASSWORD", "");
@@ -44,9 +47,9 @@ public class AppConfig {
     }
 
     private static int validatePort(int port, String varName) {
-        if (port < 1 || port > 65535) {
+        if (port < MIN_PORT || port > MAX_PORT) {
             throw new IllegalArgumentException(
-                varName + " must be between 1-65535, got: " + port);
+                varName + " must be between " + MIN_PORT + "-" + MAX_PORT + ", got: " + port);
         }
         return port;
     }
