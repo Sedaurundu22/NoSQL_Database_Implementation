@@ -1,5 +1,7 @@
-C:\Users\ASUS\Desktop\dbms-nosql\src\main\java\app\Main.java
-C:\Users\ASUS\Desktop\dbms-nosql\src\main\java\app\model\Student.java
-C:\Users\ASUS\Desktop\dbms-nosql\src\main\java\app\store\HazelcastStore.java
-C:\Users\ASUS\Desktop\dbms-nosql\src\main\java\app\store\MongoStore.java
-C:\Users\ASUS\Desktop\dbms-nosql\src\main\java\app\store\RedisStore.java
+/home/runner/work/NoSQL_Database_Implementation/NoSQL_Database_Implementation/dbms-nosql/src/main/java/app/Main.java
+/home/runner/work/NoSQL_Database_Implementation/NoSQL_Database_Implementation/dbms-nosql/src/main/java/app/config/AppConfig.java
+/home/runner/work/NoSQL_Database_Implementation/NoSQL_Database_Implementation/dbms-nosql/src/main/java/app/model/Student.java
+/home/runner/work/NoSQL_Database_Implementation/NoSQL_Database_Implementation/dbms-nosql/src/main/java/app/store/HazelcastStore.java
+/home/runner/work/NoSQL_Database_Implementation/NoSQL_Database_Implementation/dbms-nosql/src/main/java/app/store/MongoStore.java
+/home/runner/work/NoSQL_Database_Implementation/NoSQL_Database_Implementation/dbms-nosql/src/main/java/app/store/RedisStore.java
+/home/runner/work/NoSQL_Database_Implementation/NoSQL_Database_Implementation/dbms-nosql/src/main/java/app/util/SeedData.java
