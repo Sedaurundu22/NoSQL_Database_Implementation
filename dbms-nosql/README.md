@@ -3,7 +3,7 @@
 Small SparkJava service that exposes the same student record through three NoSQL backends.
 
 ## Requirements
-- Java 19+, Maven 3.9+
+- Java 17+, Maven 3.9+
 - Running Redis, Hazelcast (3.x) cluster, and MongoDB
 
 ## Configuration
